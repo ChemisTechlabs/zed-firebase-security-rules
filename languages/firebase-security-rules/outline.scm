@@ -3,18 +3,19 @@
   (string) @name) @item
 
 (service_definition
-    "service" @context
-    (service_name) @name) @item
+  "service" @context
+  (service_name) @name) @item
 
 (match_definition
-    "match" @context
-    (path) @name) @item
+  "match" @context
+  (path) @name) @item
 
 (function_definition
-    "function" @context
-    (identifier) @name) @item
+  "function" @context
+  (identifier) @name) @item
 
 (rule_definition
-   "allow" @context
-   (action) @name
-   ("," @name (action) @name)+) @item
+  "allow" @context
+  (action) @name
+  ("," @name
+    (action) @name)+) @item
