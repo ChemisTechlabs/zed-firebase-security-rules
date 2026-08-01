@@ -4,12 +4,12 @@ A Firebase Security Rules syntax highlighting extension for Zed Editor.
 uses as reference the official
 [Firebase Security Rules documentation](https://firebase.google.com/docs/rules).
 
-| Feature                | Status         |
-| ---------------------- | -------------- |
-| Grammar (highlighting) | ✅ Implemented |
-| Language Server (LSP)  | ⬜ Planned     |
-| Linter                 | ⬜ Planned     |
-| Formatter              | ⬜ Planned     |
+| Feature                | Status                                                                                   |
+| ---------------------- | ---------------------------------------------------------------------------------------- |
+| Grammar (highlighting) | [Implemented](https://github.com/ChemisTechlabs/tree-sitter-firebase-security-rules)     |
+| Language Server        | [In Progress](https://github.com/ChemisTechlabs/firebase-security-rules-language-server) |
+| Linter                 | Planned                                                                                  |
+| Formatter              | Planned                                                                                  |
 
 ## Notes
 
