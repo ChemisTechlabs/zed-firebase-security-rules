@@ -13,6 +13,7 @@ uses as reference the official
 
 ## Notes
 
+- See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute.
 - Chemis Techlabs is not affiliated with Firebase or Google.
 - The Firebase Security Rules extension is an open-source tool developed and
   maintained by Chemis Techlabs.
