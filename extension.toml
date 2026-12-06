@@ -1,6 +1,6 @@
 id = "firebase-security-rules"
 name = "Firebase Security Rules"
-version = "0.1.1"
+version = "0.2.0"
 schema_version = 1
 authors = ["Guilherme Caldas <gcaldas@chemis.tech>"]
 description = "Firebase Security Rules language support."
@@ -8,4 +8,4 @@ repository = "https://github.com/ChemisTechlabs/zed-firebase-security-rules"
 
 [grammars.firebase_rules]
 repository = "https://github.com/ChemisTechlabs/tree-sitter-firebase-security-rules"
-commit = "065c18e6f18436b1d4594f2cb2d6e448a987b737"
+commit = "d29fcd34c9a893bde2be642e46cda94e510933f8"
