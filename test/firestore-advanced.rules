@@ -1,0 +1,61 @@
+rules_version = '2';
+
+// Advanced Cloud Firestore Security Rules example.
+// Exercises: `let` bindings, `return`, list literals, map literals with
+// string keys, the ternary operator, the `is` and `in` operators, path
+// literals as expressions, path $(...) interpolation in get()/exists()
+// lookups, and condition-less `allow` statements.
+// Reference: https://firebase.google.com/docs/rules/rules-language
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // List literal + `in` operator: membership test against a list of roles.
+    function isKnownRole(role) {
+      let roles = ['admin', 'editor', 'viewer'];
+      return role in roles;
+    }
+
+    // Map literal with a string key + index access into the map.
+    function maxAttachmentBytes() {
+      let limits = {'maxBytes': 5 * 1024 * 1024};
+      return limits['maxBytes'];
+    }
+
+    // `is` type check + ternary operator + let bindings + return.
+    function isValidMessage(data) {
+      let sizeOk = data.size is int && data.size >= 0;
+      let visibility = data.visibility == 'public' ? 'public' : 'private';
+      return sizeOk && visibility in ['public', 'private'];
+    }
+
+    // Path literal bound with `let`, then passed to exists(); also shows
+    // path $(...) interpolation inside the path literal, as in the
+    // official docs example:
+    //   let adminDatabasePath = /databases/$(database)/documents/admins/$(uid);
+    function isBanned(userId) {
+      let bannedPath = /databases/$(database)/documents/bannedUsers/$(userId);
+      return exists(bannedPath);
+    }
+
+    match /users/{userId} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == userId && !isBanned(userId);
+    }
+
+    // Condition-less allow: always grants the listed methods.
+    match /public/{docId} {
+      allow get, list;
+    }
+
+    match /messages/{messageId} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && isKnownRole(request.auth.token.role)
+        && isValidMessage(request.resource.data)
+        && !isBanned(request.auth.uid);
+      allow update, delete: if request.auth != null
+        && (request.auth.token.role in ['admin'])
+        && resource.data.author == request.auth.uid;
+    }
+  }
+}

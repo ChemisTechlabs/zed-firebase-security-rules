@@ -20,26 +20,38 @@
     "allow"
   ] @keyword)
 
+(rule_definition
+  (action) @keyword)
+
 (function_definition
   (identifier) @function)
 
-(rule_definition
-  (action) @constant)
-
-(path_segment
-  "/" @punctuation.delimiter)
+; Calls and property access
+(call_expression
+  (identifier) @function.call)
 
 (member_expression
-  [
-    ((identifier) @function.member)*
-    (call_expression
-      (identifier) @function.member)*
-  ] .)
+  "."
+  .
+  (identifier) @property)
+
+; let bindings and path wildcards
+(variable_declaration
+  (identifier) @variable)
+
+; Path segments (paths are expressions, so they also appear outside match)
+(path_segment
+  (segment_identifier) @string)
+
+; wildcard names take priority over the literal-segment capture above
+(path_segment
+  "{"
+  (segment_identifier) @variable
+  (#set! "priority" 110))
 
 ; Operators
 [
   "="
-  ":"
   "+"
   "-"
   "*"
@@ -73,7 +85,11 @@
   "."
   ","
   ";"
+  ":"
 ] @punctuation.delimiter
+
+(path_segment
+  "/" @punctuation.delimiter)
 
 ; primitives
 (string) @string

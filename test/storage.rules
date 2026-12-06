@@ -1,25 +1,27 @@
 rules_version = '2';
 
+// Cloud Storage for Firebase Security Rules example.
+// Reference: https://firebase.google.com/docs/storage/security/get-started
+// Conditions: https://firebase.google.com/docs/storage/security/rules-conditions
 service firebase.storage {
   match /b/{bucket}/o {
-    // A read rule can be divided into read and list rules
-    match /images/{imageId} {
-      // Applies to single file read requests
-      allow get: if <condition>;
-      // Applies to list and listAll requests (Rules Version 2)
-      allow list: if <condition>;
 
-    // A write rule can be divided into create, update, and delete rules
-    match /images/{imageId} {
-      // Applies to writes to file contents
-      allow create: if <condition>;
+    // Catch-all: public reads; writes limited to signed-in users uploading
+    // images smaller than 5MB (same condition as the official docs example).
+    match /{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null && request.resource.size < 5 * 1024 * 1024 && request.resource.contentType.matches('image/.*');
+    }
 
-      // Applies to updates to (pre-existing) file metadata
-      allow update: if <condition>;
+    // Users can only write to their own avatar folder.
+    match /avatars/{userId}/{fileName} {
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
 
-      // Applies to delete operations
-      allow delete: if <condition>;
+    // Literal path segments may contain digits; `is bytes` type check and
+    // escaped quotes in string literals are valid in conditions.
+    match /b/{bucket}/o/v2/{fileName} {
+      allow read: if resource.data.contentType == 'image/\"quoted\".png' || resource.data.blob is bytes;
     }
   }
- }
 }

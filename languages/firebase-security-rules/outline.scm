@@ -18,4 +18,4 @@
   "allow" @context
   (action) @name
   ("," @name
-    (action) @name)+) @item
+    (action) @name)*) @item

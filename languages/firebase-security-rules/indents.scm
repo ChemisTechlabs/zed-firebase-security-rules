@@ -6,3 +6,12 @@
 
 (function_block
   "}" @end) @indent
+
+(parenthesized_expression
+  ")" @end) @indent
+
+(list
+  "]" @end) @indent
+
+(map
+  "}" @end) @indent
